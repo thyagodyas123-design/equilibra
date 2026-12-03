@@ -34,3 +34,4 @@ a{color:var(--sage-d)}
 .grid{display:grid;gap:16px}
 .kpi strong{display:block;font:500 28px var(--serif)}
 @media (max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.phone{width:100%;border:0;border-radius:0}}
+[hidden]{display:none!important}

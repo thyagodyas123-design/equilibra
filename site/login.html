@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Equilibra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.side{background:linear-gradient(160deg,var(--sage-l),var(--clay-l));padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{font:500 34px var(--serif);text-decoration:none;color:var(--ink)}
+.side h1{font-size:44px;line-height:1.1;max-width:14ch}
+.side p{color:#55504a;max-width:42ch;margin-top:14px}
+.panel{display:grid;place-items:center;padding:40px 24px}
+.box{width:100%;max-width:400px;display:grid;gap:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px;font:600 14px var(--font);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sage-d);color:#fff}
+form{display:grid;gap:6px}
+label{font-size:14px;font-weight:600;margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--sage-d);font:600 13px var(--font);cursor:pointer;text-decoration:underline;padding:0}
+.error{color:var(--danger);font-size:14px;font-weight:600;min-height:20px}
+.demo{background:#fff;border:1px dashed var(--gold);border-radius:var(--radius-s);padding:14px;font-size:14px}
+.demo code{font-size:13px;background:var(--bg);padding:2px 6px;border-radius:6px}
+.btn.full{width:100%;justify-content:center;margin-top:10px}
+:focus-visible{outline:3px solid #805537;outline-offset:3px}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:860px){body{grid-template-columns:1fr}.side{padding:28px}.side h1{font-size:32px}.side .foot{display:none}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html">equilibra.</a>
+  <div>
+    <h1>O cuidado continua entre as sessões.</h1>
+    <p>Profissionais revisam planos sugeridos pela IA; pacientes acompanham a própria jornada. Entre para explorar o protótipo.</p>
+  </div>
+  <p class="foot muted"><a href="index.html">← Voltar ao site</a></p>
+</aside>
+
+<main class="panel">
+  <div class="box">
+    <div id="already" class="card" hidden role="status">
+      <p>Você já está conectada como <strong id="already-name"></strong>.</p>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" id="already-go" href="#">Continuar</a>
+        <button type="button" class="btn ghost" data-logout>Sair</button>
+      </div>
+    </div>
+
+    <div id="login">
+      <h2 style="font-size:30px;margin-bottom:14px">Entrar</h2>
+      <div class="tabs" role="tablist" aria-label="Perfil de acesso">
+        <button type="button" role="tab" id="tab-pro" aria-selected="true" aria-controls="form" data-perfil="pro">Sou profissional</button>
+        <button type="button" role="tab" id="tab-paciente" aria-selected="false" aria-controls="form" data-perfil="paciente">Sou paciente</button>
+      </div>
+
+      <form id="form" role="tabpanel" aria-labelledby="tab-pro" novalidate style="margin-top:16px">
+        <label for="email">E-mail</label>
+        <input class="input" id="email" type="email" autocomplete="username" required>
+        <div class="row">
+          <label for="senha">Senha</label>
+          <button type="button" class="linkbtn" id="esqueci">Esqueci minha senha</button>
+        </div>
+        <input class="input" id="senha" type="password" autocomplete="current-password" required>
+        <p class="error" id="erro" aria-live="assertive"></p>
+        <button class="btn full" type="submit">Entrar</button>
+      </form>
+
+      <div class="demo" style="margin-top:16px">
+        <strong>Acesso de demonstração</strong>
+        <p style="margin:6px 0">E-mail: <code id="demo-email"></code><br>Senha: <code id="demo-senha"></code></p>
+        <button type="button" class="linkbtn" id="preencher">Preencher automaticamente</button>
+      </div>
+    </div>
+
+    <p class="hint">Protótipo · login de demonstração. Nenhum dado é enviado: a sessão fica só neste navegador.</p>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  let perfil = params.get("perfil") === "paciente" ? "paciente" : "pro";
+  const next = params.get("next") || "";
+  const safeNext = /^telas\/[a-z0-9-]+\.html$/.test(next) ? next : "";
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), erro = $("erro");
+
+  const s = EQ.session();
+  if (s) {
+    $("already").hidden = false;
+    $("already-name").textContent = s.nome + (s.role === "pro" ? " (profissional)" : " (paciente)");
+    $("already-go").href = safeNext && safeNext.startsWith(s.role === "pro" ? "telas/pro-" : "telas/paciente-") ? safeNext : EQ.DEMO[s.role].home;
+  }
+
+  const select = (p) => {
+    perfil = p;
+    document.querySelectorAll("[role=tab]").forEach((t) => {
+      const on = t.dataset.perfil === p;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    form.setAttribute("aria-labelledby", "tab-" + p);
+    $("demo-email").textContent = EQ.DEMO[p].email;
+    $("demo-senha").textContent = EQ.DEMO[p].senha;
+    erro.textContent = "";
+  };
+  document.querySelectorAll("[role=tab]").forEach((t) => {
+    t.addEventListener("click", () => select(t.dataset.perfil));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const other = document.querySelector('[role=tab][aria-selected="false"]');
+        select(other.dataset.perfil);
+        other.focus();
+      }
+    });
+  });
+
+  $("preencher").addEventListener("click", () => {
+    $("email").value = EQ.DEMO[perfil].email;
+    $("senha").value = EQ.DEMO[perfil].senha;
+    $("email").focus();
+  });
+  $("esqueci").addEventListener("click", () =>
+    EQ.toast("Demonstração: no produto, enviaremos um link de redefinição por e-mail.")
+  );
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim().toLowerCase();
+    const senha = $("senha").value;
+    if (!email || !senha) {
+      erro.textContent = "Preencha e-mail e senha.";
+      (email ? $("senha") : $("email")).focus();
+      return;
+    }
+    const u = EQ.DEMO[perfil];
+    if (email !== u.email || senha !== u.senha) {
+      erro.textContent = "E-mail ou senha incorretos para este perfil. Use o acesso de demonstração abaixo.";
+      return;
+    }
+    EQ.login(perfil);
+    const dest = safeNext && safeNext.startsWith(perfil === "pro" ? "telas/pro-" : "telas/paciente-") ? safeNext : u.home;
+    location.href = dest;
+  });
+
+  select(perfil);
+})();
+</script>
+</body>
+</html>

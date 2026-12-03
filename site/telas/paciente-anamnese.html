@@ -22,12 +22,12 @@ progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;bac
 
 .bubble{padding:14px 16px;border-radius:var(--radius) var(--radius) var(--radius) 4px;background:var(--sage-l);margin-right:22px}.answer{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius) var(--radius) 4px var(--radius);background:var(--surface);margin-left:35px}.bubble strong,.answer strong{font-size:12px}.replies{display:flex;flex-wrap:wrap;gap:8px}.replies .chip{display:flex;align-items:center;gap:8px;min-height:44px}
 </style>
-</head>
-<body>
+<style>.logout{font-size:13px;font-weight:600;color:var(--sage-d);text-decoration:none;margin-left:auto;padding:6px 10px}.logout:hover{text-decoration:underline}</style></head>
+<body data-role="paciente" data-page="paciente-anamnese">
   <a class="back" href="../index.html">← Todas as telas</a>
   <div class="phone">
     <main class="screen">
-      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">02 / 05</span></header>
+      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">02 / 05</span><a class="logout" href="../login.html" data-logout>Sair</a></header>
       <section aria-labelledby="chat-title">
         <h1 id="chat-title">Vamos conhecer você?</h1>
         <p class="muted">Uma conversa sobre a pele e a vida ao redor dela.</p>
@@ -37,7 +37,7 @@ progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;bac
         <progress id="andamento" max="100" value="80">80%</progress>
       </div>
       <section class="stack" aria-label="Conversa de exemplo com a IA">
-        <div class="card stack"><span class="ai-badge">Assistente Equilibra</span><p>Lívia, para apoiar sua avaliação, vamos conversar sobre pele, sono, alimentação, estresse e ciclo hormonal. Você pode pular qualquer pergunta sensível.</p><p class="disclaimer">Sugestão para avaliação profissional — não é diagnóstico</p></div>
+        <div class="card stack"><span class="ai-badge">Assistente Equilibra</span><p><span data-first-name>Lívia</span>, para apoiar sua avaliação, vamos conversar sobre pele, sono, alimentação, estresse e ciclo hormonal. Você pode pular qualquer pergunta sensível.</p><p class="disclaimer">Sugestão para avaliação profissional — não é diagnóstico</p></div>
         <div class="bubble"><p><strong>Equilibra · pele</strong><br>O que mais incomoda você hoje?</p></div>
         <p class="answer"><strong>Você</strong><br>Oleosidade na testa e textura irregular.</p>
         <div class="bubble"><p><strong>Equilibra · sono</strong><br>Como têm sido suas noites?</p></div>
@@ -64,5 +64,5 @@ progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;bac
     </main>
     <nav class="tabbar" aria-label="Navegação da paciente"><a href="paciente-anamnese.html" aria-current="page">Conversa</a><a href="paciente-analise-pele.html">Pele</a><a href="paciente-plano.html">Plano</a><a href="paciente-evolucao.html">Evolução</a></nav>
   </div>
-</body>
+<script src="../assets/app.js"></script><script src="../assets/flows.js"></script></body>
 </html>
