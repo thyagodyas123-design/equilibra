@@ -1,0 +1,36 @@
+/* Equilibra — design base compartilhado pelas telas */
+:root{
+  --bg:#FBF8F4; --surface:#FFFFFF; --ink:#2B2A28; --muted:#7A746C; --line:#ECE5DC;
+  --sage:#7C9A82; --sage-d:#5E7D65; --sage-l:#E7EFE8;
+  --clay:#C98B6B; --clay-l:#F6E7DE; --gold:#C9A86A; --danger:#C2554D;
+  --radius:16px; --radius-s:10px; --shadow:0 6px 24px rgba(43,42,40,.06);
+  --font:"Inter",system-ui,-apple-system,sans-serif; --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+a{color:var(--sage-d)}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 14px var(--font);cursor:pointer;text-decoration:none;background:var(--sage-d);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.clay{background:var(--clay)}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sage-l);color:var(--sage-d)}
+.chip.clay{background:var(--clay-l);color:#9A5F42}
+.input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-s);font:15px var(--font);background:#fff}
+.ai-badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--sage-d)}
+.ai-badge::before{content:"✦"}
+.disclaimer{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px}
+/* moldura de celular para telas da paciente */
+.phone{width:390px;min-height:780px;margin:0 auto;background:var(--bg);border:10px solid #1f1e1c;border-radius:44px;overflow:hidden;position:relative}
+.phone .screen{padding:24px 20px 90px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:12px 0 18px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+/* layout desktop para telas da profissional */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px}
+.sidebar a{display:block;padding:10px 12px;border-radius:var(--radius-s);color:var(--ink);text-decoration:none;font-size:14px}
+.sidebar a.active{background:var(--sage-l);color:var(--sage-d);font-weight:600}
+.main{padding:32px}
+.grid{display:grid;gap:16px}
+.kpi strong{display:block;font:500 28px var(--serif)}
+@media (max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.phone{width:100%;border:0;border-radius:0}}

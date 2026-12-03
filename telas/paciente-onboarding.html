@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equilibra — Boas-vindas. Tela demonstrativa com dados fictícios.">
+  <title>Boas-vindas · Equilibra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+body{padding:24px 16px}.back{display:block;max-width:390px;margin:0 auto 18px;font-size:14px}
+.screen{display:grid;gap:22px}.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand strong{font:500 24px var(--serif)}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:22px}h3{font-size:18px}p,li,label{font-size:14px}small,.meta{font-size:12px}
+.stack{display:grid;gap:12px}.muted,.disclaimer{color:#655f58}.chip,.ai-badge,a{color:#46634c}.btn{justify-content:center;min-height:44px}.btn:visited{color:#fff}.btn.ghost:visited{color:var(--ink)}
+fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:12px}input[type=checkbox],input[type=radio]{accent-color:var(--sage-d);width:18px;height:18px;flex-shrink:0}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:12px 0}.choice span{display:grid;gap:4px}.choice small{color:#655f58}
+:focus-visible{outline:3px solid #46634c;outline-offset:4px}.tabbar a{padding:8px 10px;text-decoration:none}.tabbar [aria-current]{font-weight:700;border-top:2px solid var(--sage-d)}
+progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;background:var(--sage-l);border-radius:var(--radius-s)}
+@media(max-width:760px){body{padding:16px 0 0}.back{padding:0 20px}}
+</style>
+</head>
+<body>
+  <a class="back" href="../index.html">← Todas as telas</a>
+  <div class="phone">
+    <main class="screen">
+      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">01 / 05</span></header>
+      <section aria-labelledby="welcome">
+        <p class="meta muted">SEU CUIDADO COMEÇA AQUI</p>
+        <h1 id="welcome">Sua pele faz parte de um todo.</h1>
+        <p>Olá, Lívia! Vamos conhecer sua rotina para apoiar um cuidado que faça sentido para você.</p>
+      </section>
+      <div class="card stack">
+        <span class="ai-badge">IA como apoio ao cuidado</span>
+        <p>A Equilibra organiza suas respostas e sugere caminhos. Helena Duarte, sua profissional na Clínica Aurora, avalia cada sugestão antes de aprovar seu plano.</p>
+        <p class="disclaimer">Sugestão para avaliação profissional — não é diagnóstico</p>
+      </div>
+      <form action="paciente-anamnese.html" method="get" class="stack">
+        <fieldset class="card">
+          <legend>Você escolhe o que compartilhar</legend>
+          <label class="choice" for="saude"><input id="saude" type="checkbox" required aria-describedby="saude-info"><span><strong>Dados de saúde</strong><small id="saude-info">Autorizo o uso das minhas respostas sobre saúde e hábitos pela clínica e pela IA para preparar minha avaliação. Necessário apenas para esta jornada digital.</small></span></label>
+          <label class="choice" for="fotos"><input id="fotos" type="checkbox"><span><strong>Fotos da pele · opcional</strong><small>Autorizo a análise assistida por IA e o acompanhamento das minhas fotos pela clínica. Não autorizo publicidade nem treinamento de IA.</small></span></label>
+          <label class="choice" for="whatsapp"><input id="whatsapp" type="checkbox"><span><strong>WhatsApp · opcional</strong><small>Quero receber lembretes de consultas e check-ins de hábitos. Sem mensagens promocionais.</small></span></label>
+        </fieldset>
+        <details class="note"><summary>Sobre sua privacidade</summary><p>Suas escolhas podem ser alteradas ou revogadas com a equipe da Clínica Aurora. Você pode solicitar acesso, correção ou exclusão dos seus dados e seguir com atendimento presencial se não quiser esta jornada digital.</p></details>
+        <button class="btn" type="submit">Começar minha conversa →</button>
+        <p class="meta muted">Nesta demonstração, as escolhas não são registradas nem transferidas para as próximas telas.</p>
+      </form>
+      <p class="meta muted">Protótipo estático · pessoas e dados fictícios.<br>Nenhum dado é enviado ou salvo.</p>
+    </main>
+    <nav class="tabbar" aria-label="Navegação da paciente"><a href="paciente-anamnese.html">Conversa</a><a href="paciente-analise-pele.html">Pele</a><a href="paciente-plano.html">Plano</a><a href="paciente-evolucao.html">Evolução</a></nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equilibra — Seu plano integrativo. Tela demonstrativa com dados fictícios.">
+  <title>Seu plano integrativo · Equilibra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+body{padding:24px 16px}.back{display:block;max-width:390px;margin:0 auto 18px;font-size:14px}
+.screen{display:grid;gap:22px}.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand strong{font:500 24px var(--serif)}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:22px}h3{font-size:18px}p,li,label{font-size:14px}small,.meta{font-size:12px}
+.stack{display:grid;gap:12px}.muted,.disclaimer{color:#655f58}.chip,.ai-badge,a{color:#46634c}.btn{justify-content:center;min-height:44px}.btn:visited{color:#fff}.btn.ghost:visited{color:var(--ink)}
+fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:12px}input[type=checkbox],input[type=radio]{accent-color:var(--sage-d);width:18px;height:18px;flex-shrink:0}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:12px 0}.choice span{display:grid;gap:4px}.choice small{color:#655f58}
+:focus-visible{outline:3px solid #46634c;outline-offset:4px}.tabbar a{padding:8px 10px;text-decoration:none}.tabbar [aria-current]{font-weight:700;border-top:2px solid var(--sage-d)}
+progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;background:var(--sage-l);border-radius:var(--radius-s)}
+@media(max-width:760px){body{padding:16px 0 0}.back{padding:0 20px}}
+
+.routine{border-top:1px solid var(--line);padding-top:14px}ol{padding-left:20px;margin-top:8px}li+li{margin-top:8px}
+</style>
+</head>
+<body>
+  <a class="back" href="../index.html">← Todas as telas</a>
+  <div class="phone">
+    <main class="screen">
+      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">04 / 05</span></header>
+      <section aria-labelledby="plan-title"><p class="meta muted">MARINA AZEVEDO · CICLO DE 4 SEMANAS</p><h1 id="plan-title">Pequenos cuidados.<br>Um plano para você.</h1><p>Uma rotina possível, construída junto com quem cuida de você.</p></section>
+      <div class="note stack"><span class="chip">Aprovado pela profissional</span><p><strong>Helena Duarte · esteticista</strong><br>Revisado em 03 dez. 2026<br><small>Reavaliação: 17 dez. 2026</small></p></div>
+      <div class="stack"><span class="ai-badge">Plano sugerido com apoio da IA e revisado</span><p class="disclaimer">Sugestão para avaliação profissional — não é diagnóstico</p></div>
+      <section class="card stack" aria-labelledby="clinic-title"><p class="meta muted">01 · NA CLÍNICA</p><h2 id="clinic-title">Cuidado acompanhado</h2><h3>Higienização facial suave</h3><p>Uma sessão inicial, após avaliação presencial da sensibilidade da pele. A profissional define as etapas e os produtos adequados.</p><div class="row"><span class="chip">10 dez. · 14h30</span><span class="meta muted">Clínica Aurora</span></div><p class="meta">Retorno em 17 dez. para rever tolerância e ajustar o plano.</p></section>
+      <section class="card stack" aria-labelledby="home-title"><p class="meta muted">02 · EM CASA</p><h2 id="home-title">Sua rotina de home care</h2><div class="routine"><h3>Manhã</h3><ol><li>Limpeza suave com o produto orientado.</li><li>Hidratação leve, conforme avaliação.</li><li>Proteção solar conforme o rótulo e a orientação profissional.</li></ol></div><div class="routine"><h3>Noite</h3><ol><li>Remover a maquiagem, quando houver.</li><li>Limpeza suave, sem esfregar.</li><li>Hidratação com o produto combinado na consulta.</li></ol></div><p class="meta muted">Produtos e frequência serão confirmados presencialmente. Se houver desconforto, interrompa o produto e procure a profissional.</p></section>
+      <section class="card stack" aria-labelledby="habits-title"><p class="meta muted">03 · AO LONGO DA SEMANA</p><h2 id="habits-title">Hábitos que cabem na vida</h2><div class="row"><p>Desacelerar 20 min antes de dormir</p><span class="chip">5 noites</span></div><div class="row"><p>Reservar uma pausa para comer com calma</p><span class="chip">4 dias</span></div><div class="row"><p>Fazer uma pausa de respiração de 3 min</p><span class="chip">3 dias</span></div><p class="meta muted">Metas combinadas com você. Ajuste a rotina com a profissional quando precisar.</p></section>
+      <a class="btn" href="paciente-evolucao.html">Acompanhar minha evolução →</a>
+      <p class="meta muted">Protótipo estático · pessoas e dados fictícios.<br>Nenhum dado é enviado ou salvo.</p>
+    </main>
+    <nav class="tabbar" aria-label="Navegação da paciente"><a href="paciente-anamnese.html">Conversa</a><a href="paciente-analise-pele.html">Pele</a><a href="paciente-plano.html" aria-current="page">Plano</a><a href="paciente-evolucao.html">Evolução</a></nav>
+  </div>
+</body>
+</html>
