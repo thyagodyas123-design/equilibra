@@ -141,6 +141,18 @@ label{font-size:14px;font-weight:600;margin-top:8px}
       return;
     }
     const u = EQ.DEMO[perfil];
+    const conta = EQ.CONTAS.find((c) => c.email === email && c.role === perfil);
+    if (conta) {
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      EQ.hash(email, senha).then((h) => {
+        btn.disabled = false;
+        if (h !== conta.hash) { erro.textContent = "E-mail ou senha incorretos."; return; }
+        EQ.loginConta(conta);
+        location.href = safeNext && safeNext.startsWith("telas/pro-") ? safeNext : conta.home;
+      });
+      return;
+    }
     if (email !== u.email || senha !== u.senha) {
       erro.textContent = "E-mail ou senha incorretos para este perfil. Use o acesso de demonstração abaixo.";
       return;

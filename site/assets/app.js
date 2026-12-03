@@ -10,12 +10,24 @@
       pro: { email: "marina@clinicaflor.demo", senha: "demo123", nome: "Marina Valença", home: "telas/pro-painel.html" },
       paciente: { email: "livia@exemplo.demo", senha: "demo123", nome: "Lívia Monteiro", home: "telas/paciente-onboarding.html" },
     },
+    /* Contas de clientes: só o hash SHA-256 de "equilibra:<email>:<senha>" fica no código. */
+    CONTAS: [
+      { email: "muja@equilibra.app", hash: "8568e4ec90416ce30d31aea7631d379025ed7237c6c5350b3579d1de93c7b26f", role: "pro", nome: "Muja", clinica: "Clínica Muja", cidade: "", db: "muja", home: "telas/pro-painel.html" },
+    ],
+    async hash(email, senha) {
+      if (!(window.crypto && crypto.subtle)) return "";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("equilibra:" + email + ":" + senha));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    },
+    loginConta(c) {
+      sessionStorage.setItem(KEY, JSON.stringify({ role: c.role, nome: c.nome, email: c.email, clinica: c.clinica, cidade: c.cidade, db: c.db, desde: Date.now() }));
+    },
     session() {
       try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; }
     },
     login(role) {
       const u = EQ.DEMO[role];
-      sessionStorage.setItem(KEY, JSON.stringify({ role, nome: u.nome, email: u.email, desde: Date.now() }));
+      sessionStorage.setItem(KEY, JSON.stringify({ role, nome: u.nome, email: u.email, clinica: role === "pro" ? "Clínica Flor de Dentro" : "", cidade: "Teresina, PI", desde: Date.now() }));
     },
     logout() {
       sessionStorage.removeItem(KEY);

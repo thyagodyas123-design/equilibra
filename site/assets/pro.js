@@ -6,6 +6,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const page = document.body.dataset.page;
+  const CLIN = () => { const s = EQ.session(); return { nome: s.clinica || "Clínica Flor de Dentro", cidade: s.db ? (s.cidade || "") : (s.cidade || "Teresina, PI") }; };
   const db = () => DB.get();
   const qs = new URLSearchParams(location.search);
 
@@ -41,7 +42,7 @@
         const on = id === page || alias.includes(page);
         return `<a href="${id}.html"${on ? ' class="active" aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${P[i]}</svg>${label}${count ? `<span class="count" title="${count} atendimento(s) a receber">${count}</span>` : ""}</a>`;
       }).join("")}<span class="sep" aria-hidden="true"></span><a href="../login.html" data-logout><svg viewBox="0 0 24 24" aria-hidden="true">${P.sair}</svg>Sair</a></nav>
-      <div class="meta"><strong>${esc(s.nome)}</strong><br>Clínica Flor de Dentro · Teresina, PI<br>Plano Pro</div>`;
+      <div class="meta"><strong>${esc(s.nome)}</strong><br>${esc(CLIN().nome)}${CLIN().cidade ? " · " + esc(CLIN().cidade) : ""}<br>Plano Pro</div>`;
     if (innerWidth <= 760) { const a = $(".sidebar a.active"); if (a) a.scrollIntoView({ inline: "center", block: "nearest" }); }
   }
 
@@ -331,12 +332,12 @@
     if (pg.pixId) linhas.push(["Identificação Pix", pg.pixId]);
     w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Recibo ${esc(pg.id)}</title>
       <style>body{font:14px/1.5 Inter,system-ui,sans-serif;color:#2B2A28;padding:32px;max-width:440px;margin:auto}h1{font:500 26px Georgia,serif;margin:0}table{width:100%;border-collapse:collapse;margin:20px 0}td{padding:8px 0;border-bottom:1px solid #ECE5DC}td+td{text-align:right;font-weight:600}.total{font-size:22px;font-weight:700;text-align:right;margin:8px 0 24px}.muted{color:#6b655e;font-size:12px}.sig{margin-top:56px;border-top:1px solid #2B2A28;padding-top:6px;text-align:center}button{margin-top:24px;padding:10px 18px;border:0;border-radius:999px;background:#5E7D65;color:#fff;font-weight:600;cursor:pointer}@media print{button{display:none}}</style></head>
-      <body><h1>equilibra.</h1><p class="muted">Clínica Flor de Dentro · Teresina, PI</p><h2 style="font-size:16px;margin-top:24px">Recibo de pagamento</h2>
+      <body><h1>equilibra.</h1><p class="muted">${esc(CLIN().nome)}${CLIN().cidade ? " · " + esc(CLIN().cidade) : ""}</p><h2 style="font-size:16px;margin-top:24px">Recibo de pagamento</h2>
       <p class="muted">Nº ${esc(pg.id.toUpperCase())} · emitido em ${new Date().toLocaleString("pt-BR")}</p>
       <table>${linhas.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
       <p class="total">${F.brl(pg.valor)}</p>
       <p>Recebi de <strong>${esc(p.nome)}</strong> a importância acima referente a ${esc(pg.descricao.toLowerCase())}.</p>
-      <p class="sig">${esc(pg.usuario)}<br><span class="muted">Clínica Flor de Dentro</span></p>
+      <p class="sig">${esc(pg.usuario)}<br><span class="muted">${esc(CLIN().nome)}</span></p>
       <p class="muted">Documento de demonstração gerado pelo protótipo Equilibra. Sem valor fiscal.</p>
       <button onclick="print()">Imprimir</button></body></html>`);
     w.document.close();
@@ -424,7 +425,7 @@
       const h = new Date().getHours();
       const saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
       const semRetorno = db().pacientes.map((p) => ({ p, u: ultimoAt(p.id), n: proximoAt(p.id) })).filter((x) => x.u && !x.n && diasDesde(x.u) >= 45);
-      view().innerHTML = head(`${saud}, ${esc(EQ.session().nome.split(" ")[0])}.`, `${cap(F.dataLonga(hoje))} · Clínica Flor de Dentro`,
+      view().innerHTML = head(`${saud}, ${esc(EQ.session().nome.split(" ")[0])}.`, `${cap(F.dataLonga(hoje))} · ${esc(CLIN().nome)}`,
         `<button class="btn ghost" data-act="novo-ag" data-data="${hoje}">${ic("agenda")}Novo agendamento</button><button class="btn" data-act="novo-pag">${ic("financeiro")}Registrar pagamento</button>`)
         + kpis([
           ["Atendimentos hoje", `${concl}/${ags.length}`, `${ags.length - concl} ainda previstos`],

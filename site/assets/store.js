@@ -1,7 +1,9 @@
 /* Equilibra — base de dados local do protótipo (localStorage) + utilitários de UI.
    Tudo fica neste navegador. "Restaurar dados de exemplo" recria a base. */
 (function () {
-  const KEY = "equilibra.db.v1";
+  const SESS = (() => { try { return JSON.parse(sessionStorage.getItem("equilibra.session")) || {}; } catch { return {}; } })();
+  const KEY = "equilibra.db.v1" + (SESS.db ? "." + SESS.db : "");
+  const VAZIA = !!SESS.db; // contas de clientes começam sem dados de exemplo
   const pad = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -25,7 +27,11 @@
     ["Sofia Carvalho", "(86) 98102-4456", "sofia@exemplo.demo", "1982-12-01", "Sem retorno há 45 dias."],
   ];
 
+  function vazia() {
+    return { versao: 1, criadoEm: Date.now(), procedimentos: PROCS, pacientes: [], agendamentos: [], pagamentos: [], fechamentos: [] };
+  }
   function seed() {
+    if (VAZIA) return vazia();
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const pacientes = PACS.map(([nome, telefone, email, nascimento, obs], i) => ({
       id: "pa" + (i + 1), nome, telefone, email, nascimento, obs, criadoEm: iso(addDays(today, -120 + i * 9)),
