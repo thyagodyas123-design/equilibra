@@ -213,7 +213,7 @@
       const chip = $(".chip.clay", result);
       const meters = $$("meter", result);
       const consent = JSON.parse(sessionStorage.getItem("equilibra.consent") || "null");
-      $('label[for="foto"]').innerHTML = "📷 Tirar ou enviar foto";
+      $('label[for="foto"]').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar ou enviar foto';
       $('label[for="foto"]').className = "btn";
       input.className = "visually-hidden";
       input.style.cssText = "position:absolute;width:1px;height:1px;opacity:0";
