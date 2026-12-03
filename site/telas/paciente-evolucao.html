@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equilibra — Sua evolução. Tela demonstrativa com dados fictícios.">
+  <title>Sua evolução · Equilibra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+body{padding:24px 16px}.back{display:block;max-width:390px;margin:0 auto 18px;font-size:14px}
+.screen{display:grid;gap:22px}.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand strong{font:500 24px var(--serif)}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:22px}h3{font-size:18px}p,li,label{font-size:14px}small,.meta{font-size:12px}
+.stack{display:grid;gap:12px}.muted,.disclaimer{color:#655f58}.chip,.ai-badge,a{color:#46634c}.btn{justify-content:center;min-height:44px}.btn:visited{color:#fff}.btn.ghost:visited{color:var(--ink)}
+fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:12px}input[type=checkbox],input[type=radio]{accent-color:var(--sage-d);width:18px;height:18px;flex-shrink:0}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:12px 0}.choice span{display:grid;gap:4px}.choice small{color:#655f58}
+:focus-visible{outline:3px solid #46634c;outline-offset:4px}.tabbar a{padding:8px 10px;text-decoration:none}.tabbar [aria-current]{font-weight:700;border-top:2px solid var(--sage-d)}
+progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;background:var(--sage-l);border-radius:var(--radius-s)}
+@media(max-width:760px){body{padding:16px 0 0}.back{padding:0 20px}}
+
+.stats,.comparison{grid-template-columns:1fr 1fr}.stats .card{padding:16px}.comparison{display:grid;gap:12px}.portrait{height:172px;border-radius:var(--radius-s);border:1px solid var(--line)}.before{background:linear-gradient(145deg,var(--clay-l),#d9bba4)}.after{background:linear-gradient(145deg,var(--sage-l),#b7cbb9)}figcaption{font-size:12px;margin-top:8px}.timeline{list-style:none;border-left:2px solid var(--line);padding-left:20px;display:grid;gap:24px}.timeline li{position:relative}.timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sage-d)}time{font-size:12px;color:#655f58}.timeline h3{margin:6px 0}.timeline .chip{margin-top:8px}
+</style>
+</head>
+<body>
+  <a class="back" href="../index.html">← Todas as telas</a>
+  <div class="phone">
+    <main class="screen">
+      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">05 / 05</span></header>
+      <section aria-labelledby="evolution-title"><p class="meta muted">MARINA AZEVEDO · ACOMPANHAMENTO</p><h1 id="evolution-title">Cada cuidado conta.</h1><p>Sua trajetória, no seu tempo. Veja os registros e conte como está a rotina.</p></section>
+      <div class="grid stats"><div class="card kpi"><strong>3</strong><p>Sessões feitas</p></div><div class="card kpi"><strong>4</strong><p>Semanas de cuidado</p></div></div>
+      <section class="card stack" aria-labelledby="compare-title"><h2 id="compare-title">Um olhar sobre o caminho</h2><p class="meta muted">Comparativo privado · visível a você e à sua profissional</p><div class="comparison"><figure><div class="portrait before" role="img" aria-label="Espaço reservado para foto de antes, sem imagem real"></div><figcaption><strong>Antes</strong><br>05 nov. 2026</figcaption></figure><figure><div class="portrait after" role="img" aria-label="Espaço reservado para foto de depois, sem imagem real"></div><figcaption><strong>Depois</strong><br>03 dez. 2026</figcaption></figure></div><p class="meta muted">Gradientes ilustrativos: não representam resultados. Na versão final, as fotos exigem consentimento e condições semelhantes de luz e enquadramento.</p><p><strong>Seu relato em 03 dez.:</strong> “Consegui manter a rotina à noite e sinto a pele mais confortável.”</p></section>
+      <section class="card stack" aria-labelledby="check-title"><div class="row"><h2 id="check-title">Como foi hoje?</h2><span class="chip">03 dez.</span></div><p>Um check-in sem cobrança. Marque o que conseguiu fazer.</p><fieldset><legend>Meus hábitos de hoje</legend><label class="choice" for="manha"><input id="manha" type="checkbox" checked><span>Fiz meu cuidado da manhã</span></label><label class="choice" for="pausa"><input id="pausa" type="checkbox" checked><span>Fiz uma pausa para mim</span></label><label class="choice" for="sono"><input id="sono" type="checkbox"><span>Desacelerei antes de dormir</span></label></fieldset><div class="stack"><label for="check-nota">Algo para compartilhar? <span class="muted">(opcional)</span></label><textarea class="input" id="check-nota" rows="2" placeholder="Como você se sentiu hoje?"></textarea></div><p class="meta muted">Você pode testar as marcações. O check-in não é salvo neste protótipo.</p></section>
+      <section class="stack" aria-labelledby="timeline-title"><h2 id="timeline-title">Sua linha do tempo</h2><ol class="timeline"><li><time datetime="2026-12-03">03 dez. 2026</time><h3>Reavaliação · sessão 3</h3><p>Rotina revisada com Helena. Novo registro fotográfico de acompanhamento.</p><span class="chip">Concluída</span></li><li><time datetime="2026-11-19">19 nov. 2026</time><h3>Acompanhamento · sessão 2</h3><p>Conversa sobre tolerância aos produtos e ajustes de rotina.</p></li><li><time datetime="2026-11-05">05 nov. 2026</time><h3>Primeiro encontro · sessão 1</h3><p>Avaliação presencial, registro inicial e início do plano combinado.</p></li></ol></section>
+      <a class="btn ghost" href="paciente-plano.html">Rever meu plano</a>
+      <p class="meta muted">Protótipo estático · pessoas e dados fictícios.<br>Nenhum dado é enviado ou salvo.</p>
+    </main>
+    <nav class="tabbar" aria-label="Navegação da paciente"><a href="paciente-anamnese.html">Conversa</a><a href="paciente-analise-pele.html">Pele</a><a href="paciente-plano.html">Plano</a><a href="paciente-evolucao.html" aria-current="page">Evolução</a></nav>
+  </div>
+</body>
+</html>

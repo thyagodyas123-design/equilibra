@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equilibra — Registro e análise da pele. Tela demonstrativa com dados fictícios.">
+  <title>Registro e análise da pele · Equilibra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+body{padding:24px 16px}.back{display:block;max-width:390px;margin:0 auto 18px;font-size:14px}
+.screen{display:grid;gap:22px}.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand strong{font:500 24px var(--serif)}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:22px}h3{font-size:18px}p,li,label{font-size:14px}small,.meta{font-size:12px}
+.stack{display:grid;gap:12px}.muted,.disclaimer{color:#655f58}.chip,.ai-badge,a{color:#46634c}.btn{justify-content:center;min-height:44px}.btn:visited{color:#fff}.btn.ghost:visited{color:var(--ink)}
+fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:12px}input[type=checkbox],input[type=radio]{accent-color:var(--sage-d);width:18px;height:18px;flex-shrink:0}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:12px 0}.choice span{display:grid;gap:4px}.choice small{color:#655f58}
+:focus-visible{outline:3px solid #46634c;outline-offset:4px}.tabbar a{padding:8px 10px;text-decoration:none}.tabbar [aria-current]{font-weight:700;border-top:2px solid var(--sage-d)}
+progress{width:100%;height:8px;accent-color:var(--sage-d)}.note{padding:14px;background:var(--sage-l);border-radius:var(--radius-s)}
+@media(max-width:760px){body{padding:16px 0 0}.back{padding:0 20px}}
+
+.capture{min-height:245px;display:grid;justify-items:center;align-content:center;gap:16px;background:linear-gradient(145deg,var(--sage-l),var(--clay-l));border-radius:var(--radius-s);text-align:center}.oval{width:104px;height:142px;border:2px dashed var(--sage-d);border-radius:48%}ul{padding-left:18px}li+li{margin-top:6px}meter{display:block;width:100%;height:14px;accent-color:var(--sage-d)}meter::-webkit-meter-bar{background:var(--sage-l);border:0;border-radius:20px}meter::-webkit-meter-optimum-value{background:var(--sage-d);border-radius:20px}meter::-moz-meter-bar{background:var(--sage-d)}
+</style>
+</head>
+<body>
+  <a class="back" href="../index.html">← Todas as telas</a>
+  <div class="phone">
+    <main class="screen">
+      <header class="brand"><strong>equilibra<span aria-hidden="true">.</span></strong><span class="chip">03 / 05</span></header>
+      <section aria-labelledby="skin-title"><p class="meta muted">UM REGISTRO, NOVOS OLHARES</p><h1 id="skin-title">Vamos olhar sua pele.</h1><p>Uma foto padronizada ajuda a profissional a acompanhar mudanças ao longo do tempo.</p></section>
+      <section class="card stack" aria-labelledby="capture-title">
+        <div class="row"><h2 id="capture-title">Foto de frente</h2><span class="chip">1 de 3</span></div>
+        <figure class="capture"><div class="oval" aria-hidden="true"></div><figcaption>Posicione o rosto dentro da guia<br><small>Guia ilustrativa · câmera desligada</small></figcaption></figure>
+        <ul><li>Fique de frente para a luz natural.</li><li>Retire a maquiagem e evite filtros.</li><li>Mantenha o rosto relaxado e o cabelo preso.</li></ul>
+        <label for="foto">Selecionar foto <span class="muted">(indisponível no protótipo)</span></label>
+        <input class="input" id="foto" type="file" accept="image/*" capture="user" disabled aria-describedby="foto-info">
+        <p class="meta muted" id="foto-info">Na versão final, esta etapa depende do consentimento para fotos. Nenhuma câmera é acessada nesta tela.</p>
+        <a href="paciente-plano.html">Continuar sem foto →</a>
+      </section>
+      <section class="card stack" aria-labelledby="result-title">
+        <span class="ai-badge">Estimativa visual da IA · exemplo</span>
+        <h2 id="result-title">Seu mapa da pele</h2>
+        <p class="meta muted">Registro fictício de 03 dez. 2026 · luz adequada</p>
+        <p>Escala ilustrativa de 0 a 100: valores maiores indicam maior presença aparente da característica. Os escores não medem saúde nem gravidade.</p>
+        <div><div class="row"><label for="oleosidade">Oleosidade</label><strong>68/100</strong></div><meter id="oleosidade" min="0" max="100" value="68">68 de 100</meter></div>
+        <div><div class="row"><label for="manchas">Manchas</label><strong>42/100</strong></div><meter id="manchas" min="0" max="100" value="42">42 de 100</meter></div>
+        <div><div class="row"><label for="textura">Textura irregular</label><strong>55/100</strong></div><meter id="textura" min="0" max="100" value="55">55 de 100</meter></div>
+        <div><div class="row"><label for="linhas">Linhas aparentes</label><strong>24/100</strong></div><meter id="linhas" min="0" max="100" value="24">24 de 100</meter></div>
+        <p>A IA sugere avaliar a oleosidade e a textura com a profissional. Luz, câmera e ângulo podem alterar as estimativas.</p>
+        <p class="disclaimer">Sugestão para avaliação profissional — não é diagnóstico</p>
+        <span class="chip clay">Aguardando avaliação profissional</span>
+      </section>
+      <a class="btn" href="paciente-plano.html">Ver plano aprovado de exemplo →</a>
+      <p class="meta muted">Protótipo estático · pessoas e dados fictícios.<br>Nenhum dado é enviado ou salvo.</p>
+    </main>
+    <nav class="tabbar" aria-label="Navegação da paciente"><a href="paciente-anamnese.html">Conversa</a><a href="paciente-analise-pele.html" aria-current="page">Pele</a><a href="paciente-plano.html">Plano</a><a href="paciente-evolucao.html">Evolução</a></nav>
+  </div>
+</body>
+</html>
