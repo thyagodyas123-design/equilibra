@@ -44,3 +44,25 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-dokploy:
+    name: Publicar no Dokploy
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar deploy (webhook do app Equilibra)
+        env:
+          DOKPLOY_WEBHOOK: ${{ secrets.DOKPLOY_WEBHOOK }}
+        run: |
+          if [ -z "$DOKPLOY_WEBHOOK" ]; then
+            echo "::warning::Segredo DOKPLOY_WEBHOOK não configurado; deploy no Dokploy ignorado."
+            exit 0
+          fi
+          payload=$(jq -nc --arg sha "$GITHUB_SHA" --arg msg "CI ${GITHUB_SHA::7}" --arg repo "$GITHUB_REPOSITORY" \
+            '{ref:"refs/heads/main", after:$sha, head_commit:{id:$sha, message:$msg}, repository:{full_name:$repo}}')
+          resp=$(curl -sS -m 60 -L --post301 -X POST "$DOKPLOY_WEBHOOK" \
+            -H "Content-Type: application/json" -H "X-GitHub-Event: push" -d "$payload")
+          echo "Dokploy: $resp"
+          echo "$resp" | grep -q "deployed successfully" || { echo "::error::Dokploy não aceitou o deploy"; exit 1; }
+          echo "Deploy solicitado ao Dokploy."
