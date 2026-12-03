@@ -2,7 +2,7 @@
 
 > IA para estética integrativa: anamnese inteligente, plano integrativo aprovado pela profissional e acompanhamento entre sessões.
 
-**Protótipo:** https://thyagodyas123-design.github.io/equilibra/
+**Protótipo:** https://equilibra-site-d9tcih-5d1312-77-216-160-74.sslip.io/ (Dokploy, servidor próprio)
 
 ## Documentação
 | Documento | Conteúdo |
@@ -21,7 +21,7 @@ Rodar localmente: abra `site/index.html` no navegador.
 ## CI/CD
 O workflow [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) funciona assim:
 - **Pull requests:** roda `scripts/check-site.mjs`, que confere a estrutura HTML, o `lang`, o CSS e os links internos.
-- **Push em `main`:** depois da validação, publica `site/` no GitHub Pages.
+- **Push em `main`:** depois da validação, dispara o deploy no Dokploy (webhook do app `equilibra-site`, segredo `DOKPLOY_WEBHOOK`). O Dokploy puxa o repositório e serve `site/` como site estático com HTTPS.
 
 ## Stack planejada (produto)
 - **Apps:** Turborepo, Next.js 15, Express 5, BullMQ/Redis.
